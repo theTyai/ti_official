@@ -149,9 +149,9 @@ export const awsCommunityDayBhopal2026 = {
     // Words that scroll across the page between the swag and ticket sections.
     marquee: ['Bhopal 2026', 'City of Lakes', 'Build with AI', 'Agents on AWS', 'Learn together', 'Community first', 'See you on 20 December', 'Cloud & chai'],
 
-    // Shown on the home page as a popup once the hero has loaded. Visitors who close
-    // it are not asked again for `cooldownDays`. Set enabled: false to switch it off.
-    promo: { enabled: true, delayMs: 1800, cooldownDays: 3 },
+    // Home-page popup: opens when the visitor scrolls down past the hero (or after
+    // fallbackMs). Closing it hides it for the rest of that visit. enabled: false turns it off.
+    promo: { enabled: true, fallbackMs: 12000 }, // opens on scrolling past the hero, or after 12 s
 
     // Add confirmed names only, e.g. { name: 'Company', url: 'https://…' }.
     sponsors: [],

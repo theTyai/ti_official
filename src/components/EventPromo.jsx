@@ -1,10 +1,12 @@
-// src/components/EventPromo.jsx – a one-time popup on the home page that invites
-// visitors to an upcoming event (today: AWS Community Day Bhopal 2026).
-// It appears a moment after the intro and hero have finished, only while the
-// event is upcoming and its data has `detail.promo.enabled`. "Explore & register"
-// opens our own event portal (#/events/<id>), which then links on to KonfHub.
-// Closing it (✕, "Maybe later", Escape or the backdrop) hides it for
-// `promo.cooldownDays` days on this browser.
+// src/components/EventPromo.jsx – a popup on the home page that invites visitors
+// to an upcoming event (today: AWS Community Day Bhopal 2026).
+// It opens when the visitor scrolls down past the hero (after the intro has
+// finished), or after `promo.fallbackMs` on the home page if they never scroll.
+// It is shown only while the event is upcoming and its data has
+// `detail.promo.enabled`. "Explore & register" opens our own event portal
+// (#/events/<id>), which then links on to KonfHub.
+// Closing it (✕, "Maybe later", Escape or the backdrop) hides it for the rest of
+// this visit (sessionStorage), so it comes back in a new tab or browser session.
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -17,14 +19,23 @@ import { useApp } from '../context';
 
 const KEY = (id) => `ti-promo-dismissed:${id}`;
 
-function wasDismissed(id, cooldownDays) {
-  try {
-    const at = Number(localStorage.getItem(KEY(id)));
-    return at > 0 && Date.now() - at < cooldownDays * 86400000;
-  } catch { return false; }
+function wasDismissed(id) {
+  try { return sessionStorage.getItem(KEY(id)) === '1'; } catch { return false; }
 }
 function remember(id) {
-  try { localStorage.setItem(KEY(id), String(Date.now())); } catch { /* storage blocked */ }
+  try { sessionStorage.setItem(KEY(id), '1'); } catch { /* storage blocked */ }
+}
+// Older builds remembered a dismissal for days in localStorage; clear it so it
+// can't keep hiding the popup.
+function clearLegacy(id) {
+  try { localStorage.removeItem(KEY(id)); } catch { /* storage blocked */ }
+}
+
+// How far down counts as "past the hero": 35% of the hero's height, at least 160px.
+function heroThreshold() {
+  const hero = document.getElementById('home');
+  const h = hero ? hero.offsetHeight : window.innerHeight;
+  return Math.max(160, h * 0.35);
 }
 
 function countdownTo(iso) {
@@ -43,11 +54,32 @@ export default function EventPromo() {
   const panelRef = useRef(null);
   const onHome = route.page === 'home';
 
-  // Wait for the intro and hero, then a short pause, before inviting.
+  // Open once the visitor scrolls down past the hero; fall back to a timer for
+  // visitors who stay on the hero without scrolling.
   useEffect(() => {
-    if (!event || !onHome || !introDone || wasDismissed(event.id, promo.cooldownDays ?? 3)) return undefined;
-    const id = setTimeout(() => setShow(true), promo.delayMs ?? 1800);
-    return () => clearTimeout(id);
+    if (!event) return undefined;
+    clearLegacy(event.id);
+    if (!onHome || !introDone || wasDismissed(event.id)) return undefined;
+    let done = false;
+    const open = () => { if (done || wasDismissed(event.id)) return; done = true; setShow(true); };
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (window.scrollY > heroThreshold()) open();
+      });
+    };
+    // Start listening a moment after the intro, then check once in case the
+    // visitor is already below the hero.
+    const arm = setTimeout(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }, promo.armMs ?? 600);
+    const fallback = promo.fallbackMs ? setTimeout(open, promo.fallbackMs) : 0;
+    return () => {
+      clearTimeout(arm);
+      clearTimeout(fallback);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [event, promo, onHome, introDone]);
 
   // Never keep it open after leaving the home page.
