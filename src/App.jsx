@@ -6,6 +6,7 @@ import GlobalBackground from './components/GlobalBackground';
 import PageCurtain from './components/PageCurtain';
 import { Toran } from './components/Ornaments';
 import Intro from './components/intro/Intro';
+import EventPromo from './components/EventPromo';
 import { ScrollProgress, BackToTop, EASE_OUT } from './components/motion';
 import { AppContext } from './context';
 import { parseHash, hashFor } from './router';
@@ -176,6 +177,9 @@ export default function App() {
           <Footer />
           <BackToTop />
           <PageCurtain page={page} />
+
+          {/* Upcoming-event invitation: home page only, after the intro and hero. */}
+          {!showIntro && <EventPromo />}
 
           {showIntro && (
             <Intro onReveal={revealPage} onDone={endIntro} />

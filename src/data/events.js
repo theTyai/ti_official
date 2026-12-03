@@ -2,8 +2,12 @@
 // Sort: newest-first where dates are known; undated events after.
 // imagePath: used by the component to attempt a dynamic import.
 // When the file is absent, a parchment placeholder card is shown.
+// Large events with their own detail page live in src/data/events/ and carry a
+// `detail` object (see EventDetailPage).
+import { awsCommunityDayBhopal2026 } from './events/awsCommunityDayBhopal2026';
 
 export const EVENTS = [
+  awsCommunityDayBhopal2026,
   {
     id: 'cleanliness-drive',
     title: 'Cleanliness Drive',

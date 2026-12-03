@@ -1,7 +1,9 @@
 // src/pages/EventsPage.jsx – #/events. Hero, the flagship spotlight, an honest
 // "upcoming" panel, and the full searchable archive. Each event opens at its own
 // URL (#/events/<id>); closing it returns to the list exactly as it was.
-// Every event, date and detail comes from src/data/events.js.
+// Every event, date and detail comes from src/data/events.js. Events with a
+// `detail` object (e.g. AWS Community Day Bhopal 2026) open a full detail page at
+// the same URL instead of the details sheet.
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Search, SearchX, ArrowUpRight, CalendarClock, MessageCircle, MapPin, Calendar } from 'lucide-react';
@@ -9,22 +11,15 @@ import { EVENTS, EVENT_CATEGORIES } from '../data/events';
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../data/site';
 import EventCard from '../components/EventCard';
 import EventModal from '../components/EventModal';
+import EventDetailPage from './EventDetailPage';
 import ImageWithFallback from '../components/ImageWithFallback';
 import PageHero from '../components/PageHero';
 import { Reveal, EASE_OUT } from '../components/motion';
 import { getAssetUrl } from '../utils/assets';
 import { useApp } from '../context';
+import { exactDate } from '../utils/eventDates';
 
 const STORE = 'ti-events-filter';
-const MONTHS = 'january february march april may june july august september october november december'.split(' ');
-
-/** A full calendar date ("8 August 2026") → Date, else null. Ranges and undated events return null. */
-function exactDate(str) {
-  const m = /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec((str || '').trim());
-  if (!m) return null;
-  const mi = MONTHS.indexOf(m[2].toLowerCase());
-  return mi < 0 ? null : new Date(Number(m[3]), mi, Number(m[1]));
-}
 
 function readStore() {
   try { return JSON.parse(sessionStorage.getItem(STORE)) || {}; } catch { return {}; }
@@ -83,7 +78,7 @@ export default function EventsPage() {
   const today = useMemo(() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }, []);
   const upcoming = useMemo(() => EVENTS.filter((e) => { const d = exactDate(e.date); return d && d >= today; }), [today]);
   const flagship = EVENTS.find((e) => e.featured && !upcoming.includes(e)) || EVENTS[0];
-  const latest = EVENTS.map((e) => exactDate(e.date)).filter(Boolean).sort((a, b) => b - a)[0];
+  const latest = EVENTS.map((e) => exactDate(e.date)).filter((d) => d && d <= today).sort((a, b) => b - a)[0];
 
   const filteredEvents = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -101,6 +96,8 @@ export default function EventsPage() {
   }, [activeCategory, searchQuery]);
 
   const categoryCount = EVENT_CATEGORIES.length - 1;
+
+  if (selected?.detail) return <EventDetailPage key={selected.id} event={selected} />;
 
   return (
     <div className="page-wrap">
