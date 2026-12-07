@@ -3,7 +3,7 @@
 // Guarantees all images are statically discovered, bundled, hashed, and resolved
 // with zero 404s in both development and production.
 
-const imageModules = import.meta.glob('/src/assets/**/*.{png,jpg,jpeg,webp,PNG,JPG}', {
+const imageModules = import.meta.glob('/src/assets/**/*.{png,jpg,jpeg,webp,svg,PNG,JPG}', {
   eager: true,
   import: 'default',
 });

@@ -18,8 +18,10 @@ const reveal = (i) => ({
 });
 
 export default function Events() {
-  const { navigate } = useApp();
+  const { navigate, openDetail } = useApp();
   const [selectedEvent, setSelectedEvent] = useState(null);
+  // Events with their own detail page open it; the rest use the details sheet.
+  const openEvent = (event) => (event.detail ? openDetail('events', event.id) : setSelectedEvent(event));
 
   // Featured events first, topped up with the most recent others.
   const preview = [...EVENTS.filter((e) => e.featured), ...EVENTS.filter((e) => !e.featured)].slice(0, 4);
@@ -38,10 +40,10 @@ export default function Events() {
         />
 
         <div className="events-layout">
-          <EventCard event={lead} onOpen={setSelectedEvent} variant="feature" bulletCount={2} motionProps={reveal(0)} />
+          <EventCard event={lead} onOpen={openEvent} variant="feature" bulletCount={2} motionProps={reveal(0)} />
           <div className="events-secondary">
             {rest.map((event, idx) => (
-              <EventCard key={event.id} event={event} onOpen={setSelectedEvent} motionProps={reveal(idx + 1)} />
+              <EventCard key={event.id} event={event} onOpen={openEvent} motionProps={reveal(idx + 1)} />
             ))}
           </div>
         </div>
