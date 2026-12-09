@@ -15,10 +15,11 @@ const NAV_LINKS = [
   { label: 'Events',      page: 'events',  href: '#/events' },
   { label: 'Bharat Buzz', page: 'buzz',    href: '#/bharat-buzz' },
   { label: 'Guests',      page: 'guests',  href: '#/guests' },
+  { label: 'Team',        page: 'team',    href: '#/team' },
   { label: 'Sampark',     page: 'sampark', href: '#/sampark' },
 ];
 
-const DEV_NUM = ['०१', '०२', '०३', '०४', '०५', '०६', '०७'];
+const DEV_NUM = ['०१', '०२', '०३', '०४', '०५', '०६', '०७', '०८'];
 const EASE = [0.16, 1, 0.3, 1];
 
 const drawerList = { hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.12 } } };

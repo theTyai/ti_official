@@ -200,6 +200,9 @@ export default function AboutPage() {
             <ul className="venue-list">
               {VENUES.map((v) => <li key={v}>{v}</li>)}
             </ul>
+            <button type="button" className="link-arrow" onClick={() => navigate('team')}>
+              Meet our Leadership &amp; Team <ArrowRight size={16} aria-hidden="true" />
+            </button>
           </Reveal>
           <Stagger className="manit-stats" stagger={0.08}>
             {STATS.map((s) => (

@@ -23,6 +23,7 @@ import EventsPage from './pages/EventsPage';
 import BharatBuzzPage from './pages/BharatBuzzPage';
 import AboutPage from './pages/AboutPage';
 import GuestsPage from './pages/GuestsPage';
+import TeamPage from './pages/TeamPage';
 import SamparkPage from './pages/SamparkPage';
 
 
@@ -146,6 +147,7 @@ export default function App() {
   else if (page === 'buzz') content = <BharatBuzzPage />;
   else if (page === 'about') content = <AboutPage />;
   else if (page === 'guests') content = <GuestsPage />;
+  else if (page === 'team') content = <TeamPage />;
   else if (page === 'sampark') content = <SamparkPage />;
   else content = <HomePage scrollTarget={scrollTarget} onScrolled={clearScrollTarget} />;
 

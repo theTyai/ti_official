@@ -96,6 +96,13 @@ export const awsCommunityDayBhopal2026 = {
       { name: 'Balvinder Singh Saluja', role: 'Senior Architect, AI, BCG Platinion, Boston Consulting Group', photo: 'acd-bhopal-2026/speaker-balvinder-singh-saluja.webp' },
     ],
 
+    discount: {
+      code: 'THINKINDIA200',
+      amount: '₹200 off',
+      label: 'Think India community discount',
+      text: 'Apply code THINKINDIA200 at KonfHub checkout for a ₹200 discount on any available seat purchase.',
+    },
+
     // status: 'sold-out' | 'available' | 'coming-soon'. Only 'available' links to KonfHub.
     tickets: [
       {

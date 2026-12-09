@@ -4,7 +4,7 @@
 // Think India look (parchment, terracotta, saffron, Oswald headings, mandala and
 // toran ornaments) with a few tech-conference touches; every word, date, price
 // and link comes from the event data file.
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, ArrowRight, Backpack, Briefcase, CalendarPlus, Check, ChevronRight, Clock, CodeXml,
@@ -232,11 +232,24 @@ function Skyline() {
   );
 }
 
-function CopyLinkButton() {
+/** Copies text to the clipboard and briefly flips `copied` for UI feedback. */
+function useCopy(getText) {
   const [copied, setCopied] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(window.location.href); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* clipboard blocked */ }
+    try {
+      await navigator.clipboard.writeText(getText());
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    } catch { /* clipboard blocked */ }
   };
+  return [copied, copy];
+}
+
+function CopyLinkButton() {
+  const [copied, copy] = useCopy(() => window.location.href);
   return (
     <button type="button" className="evp-btn evp-btn--ghost" onClick={copy} aria-live="polite">
       {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
@@ -308,6 +321,12 @@ export default function EventDetailPage({ event }) {
                 </a>
               ) : open ? <span className="evp-note">Registration link coming soon</span> : null}
               <a className="evp-btn evp-btn--ghost" href="#tickets" onClick={scrollTo('tickets')}><Ticket size={16} aria-hidden="true" /> View tickets</a>
+              {d.discount && registerUrl && (
+                <a className="evp-hero-discount" href="#tickets" onClick={scrollTo('tickets')}>
+                  <Ticket size={14} aria-hidden="true" />
+                  <span>Use code <b>{d.discount.code}</b> · {d.discount.amount} on any available seat</span>
+                </a>
+              )}
               <div className="evp-hero-mini">
                 {cal.google && (
                   <a className="evp-btn evp-btn--ghost evp-btn--sm" href={cal.google} target="_blank" rel="noopener noreferrer"><CalendarPlus size={15} aria-hidden="true" /> Google Calendar</a>
@@ -476,6 +495,7 @@ export default function EventDetailPage({ event }) {
         {/* ── Tickets ── */}
         <section className="evp-sec evp-anchor" id="tickets" aria-labelledby="evp-tickets">
           <Head id="evp-tickets" kicker="Passes" desc="Registration and payment are completed on KonfHub.">Tickets</Head>
+          {d.discount && registerUrl && <DiscountBanner discount={d.discount} />}
           <Stagger className="evp-tickets" stagger={0.08}>
             {regular.map((t) => <TicketCard key={t.name} t={t} registerUrl={registerUrl} />)}
           </Stagger>
@@ -552,5 +572,25 @@ function CommunityCard({ icon: IconC, title, names, empty, text, link, linkLabel
       ) : <p>{text}</p>}
       <ExtLink href={link}>{linkLabel}</ExtLink>
     </StaggerItem>
+  );
+}
+
+function DiscountBanner({ discount }) {
+  const [copied, copy] = useCopy(() => discount.code);
+  return (
+    <Reveal className="evp-discount" role="region" aria-label={discount.label}>
+      <div className="evp-discount-copy">
+        <span className="evp-kicker">{discount.label}</span>
+        <h3>{discount.amount} on any available seat purchase</h3>
+        <p>{discount.text}</p>
+      </div>
+      <div className="evp-discount-code-wrap">
+        <span className="evp-discount-code" aria-label={`Discount code ${discount.code}`}>{discount.code}</span>
+        <button type="button" className="evp-btn evp-btn--primary evp-btn--sm" onClick={copy} aria-live="polite">
+          {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+          {copied ? 'Copied' : 'Copy code'}
+        </button>
+      </div>
+    </Reveal>
   );
 }

@@ -12,6 +12,7 @@ const EXPLORE = [
   { label: 'Events', page: 'events', href: '#/events' },
   { label: 'Bharat Buzz', page: 'buzz', href: '#/bharat-buzz' },
   { label: 'Guests', page: 'guests', href: '#/guests' },
+  { label: 'Leadership & Team', page: 'team', href: '#/team' },
   { label: 'Join / Sampark', page: 'sampark', href: '#/sampark' },
 ];
 

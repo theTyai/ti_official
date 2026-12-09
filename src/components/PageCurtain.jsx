@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { PAGE_LABEL } from '../router';
 import { Toran } from './Ornaments';
 
-const DEV = { home: '०', about: '०१', events: '०३', buzz: '०४', guests: '०५', sampark: '०६' };
+const DEV = { home: '०', about: '०१', events: '०३', buzz: '०४', guests: '०५', sampark: '०६', team: '०७' };
 
 export default function PageCurtain({ page }) {
   const reduced = useReducedMotion();
