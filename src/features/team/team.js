@@ -98,7 +98,7 @@ export const FACULTY_COORDINATOR = {
 };
 
 export const STUDENT_TEAM = {
-  groupPhotoPath: '../assets/team/team-group.jpg',
+  groupPhotoPath: '../assets/team/team-group.webp',
   groupPhotoAlt: 'Think India MANIT Bhopal student team members gathered on campus',
   groupCaption: 'Think India MANIT Bhopal — Student Chapter Collective',
   studentCoordinators: [

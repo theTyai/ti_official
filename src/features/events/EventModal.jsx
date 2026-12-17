@@ -1,5 +1,5 @@
 // src/features/events/EventModal.jsx – event details in the shared Sheet dialog:
-// the full poster, facts, and every highlight from ./data/events.js.
+// the full poster, facts, every highlight and an optional photo `gallery` from ./data/events.js.
 import { motion } from 'framer-motion';
 import { Calendar, Clock, MapPin, Trophy } from 'lucide-react';
 import { ImageWithFallback, Sheet, getAssetUrl } from '../../shared';
@@ -44,6 +44,17 @@ export default function EventModal({ event, onClose }) {
           </motion.li>
         ))}
       </motion.ul>
+
+      {event.gallery?.length > 0 && (
+        <>
+          <h4>Moments</h4>
+          <div className="ev-gallery">
+            {event.gallery.map((src, i) => (
+              <ImageWithFallback key={src} src={src} alt={`${event.title} photo ${i + 1}`} title={event.title} />
+            ))}
+          </div>
+        </>
+      )}
     </Sheet>
   );
 }

@@ -290,7 +290,7 @@ export default function TeamPage() {
                   </span>
                   <h3>Think India MANIT Student Team</h3>
                   <p>
-                    Place an authentic team group photograph at <code>src/assets/team/team-group.jpg</code> to display the full-width chapter portrait here automatically.
+                    Place an authentic team group photograph at <code>src/assets/team/team-group.webp</code> to display the full-width chapter portrait here automatically.
                   </p>
                   <a className="tp-ext tp-ext--light" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
                     <span>See team moments on {INSTAGRAM_HANDLE}</span>

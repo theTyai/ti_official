@@ -924,3 +924,8 @@ em { font-style: normal; }
 .iwf { opacity: 0; transition: opacity 0.45s ease; }
 .iwf.is-loaded { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .iwf { transition: none; } }
+
+/* Footer developer credit + its popup */
+.footer-credit-btn { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.dev-sheet-note { margin: 1rem 0 1.4rem; color: var(--text-2); }
+.dev-sheet-links { display: flex; flex-wrap: wrap; gap: 0.7rem; }

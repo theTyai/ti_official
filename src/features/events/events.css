@@ -601,3 +601,7 @@ body:has(.evp-bar) .back-to-top { bottom: 5.6rem; }
 @media (prefers-reduced-motion: reduce) {
   .evp-marquee-row, .evp-boat, .evp-win rect, .evp-stars path, .evpop-badge i, .evp-mandala, .evpop-mandala, .evpop-caret { animation: none !important; }
 }
+
+/* Optional photo gallery in the event popup */
+.ev-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; margin-top: 0.6rem; }
+.ev-gallery img, .ev-gallery .fallback { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }

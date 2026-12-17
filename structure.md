@@ -94,6 +94,7 @@ flowchart TD
 
 ### Links and contact details — `src/shared/data/site.js`
 `JOIN_FORM_URL`, `INSTAGRAM_URL`, `INSTAGRAM_HANDLE`, `CONTACT_EMAIL`. Adding a `JOIN_FORM_URL` switches the Join band and Sampark page to **Apply to Join**.
+`DEVELOPER` fills the footer's "Developed & maintained by" popup (name, role, photo in `src/assets/team/`, LinkedIn URL, Instagram handle).
 
 ### Joining steps — `src/shared/data/join.js`
 `JOIN_STEPS` is shown both on the home page (#join) and on the Sampark page. Edit it once here.
@@ -106,6 +107,7 @@ The only place the chapter's numbers are written (2.5M+ views, 600+ students, 20
 2. Add an entry to `EVENTS`:
    - `featured: true` puts it in the home page's 4-card preview.
    - To count as **Upcoming** (and trigger the popup), `date` must be `"D Month YYYY"`, e.g. `"20 December 2026"`. Ranges like `"7 – 9 February"` count as past.
+   - Optional `gallery: [paths]` shows extra photos under the highlights in the event popup.
 3. **Full event portal (like AWS Community Day):** make a file next to `events.js` with a `detail` object (speakers, topics, schedule, merch, tickets, discount, links) and import it into `EVENTS`.
    - `detail.promo.enabled: true` shows the home-page popup while the event is upcoming.
    - `detail.links.register: ''` hides every Register button (including the floating Register bar).
@@ -119,7 +121,7 @@ Add the story to `BUZZ_ITEMS` (image in `src/assets/buzz/`), give it a category 
 Add `{ id, name, designation, imagePath }` and put the portrait in `src/assets/guests/`. The Guests page groups guests by keywords in `designation` and links events that mention their name.
 
 ### Leadership & Team — `src/features/team/team.js`
-Edit `INSTITUTE_DIRECTOR`, `INSTITUTE_DEANS`, `FACULTY_COORDINATOR` and `STUDENT_TEAM`. Portraits live in `src/assets/team/`. Dropping a group photo at `src/assets/team/team-group.jpg` fills the group photo slot on `#/team`.
+Edit `INSTITUTE_DIRECTOR`, `INSTITUTE_DEANS`, `FACULTY_COORDINATOR` and `STUDENT_TEAM`. Portraits live in `src/assets/team/`. Dropping a group photo at `src/assets/team/team-group.webp` fills the group photo slot on `#/team`.
 
 ### Images — `src/shared/utils/assets.js`
 Every file in `src/assets/` is bundled. Data files refer to images by path (`'../assets/events/aws.webp'`) or by file name. Use unique file names and prefer `.webp` (convert large PNG/JPG first; a 300 KB PNG poster is about 20–40 KB as WebP).

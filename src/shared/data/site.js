@@ -9,3 +9,12 @@ export const INSTAGRAM_HANDLE = '@thinkindia.manit';
 
 // TODO(chapter): confirm this mailbox is active.
 export const CONTACT_EMAIL = 'thinkindia@manit.ac.in';
+
+// Credit shown in the footer's "Developed & maintained by" popup.
+export const DEVELOPER = {
+  name: 'Ashish Mishra',
+  role: 'B.Tech CSE, 3rd Year',
+  photoPath: '../assets/team/ashish-mishra.webp',
+  linkedinUrl: 'https://www.linkedin.com/in/thetyai/',
+  instagramHandle: 'its.ashish_mishra',
+};

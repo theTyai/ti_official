@@ -3,6 +3,7 @@ import logoImg from '../../assets/logo.jpg';
 import { Stagger, StaggerItem } from './motion';
 import { Toran } from './Ornaments';
 import FlagWord from './FlagWord';
+import DeveloperCredit from './DeveloperCredit';
 import { useApp } from '../context';
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, CONTACT_EMAIL } from '../data/site';
 
@@ -108,6 +109,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p><span className="tri" aria-hidden="true" />© {year} Think India MANIT Chapter. Vande Mataram.</p>
+          <DeveloperCredit />
           <p>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="footer-link footer-link--accent">{INSTAGRAM_HANDLE}</a> on Instagram
           </p>

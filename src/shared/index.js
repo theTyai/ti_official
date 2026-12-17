@@ -28,7 +28,7 @@ export { useDialog } from './hooks/useDialog';
 export { useMediaQuery } from './hooks/useMediaQuery';
 
 // Chapter-wide content
-export { JOIN_FORM_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE, CONTACT_EMAIL } from './data/site';
+export { JOIN_FORM_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE, CONTACT_EMAIL, DEVELOPER } from './data/site';
 export { JOIN_STEPS, JOIN_MAILTO } from './data/join';
 export { STATS, STAT } from './data/stats';
 export { INDIA_PATH, BHOPAL } from './data/indiaPath';

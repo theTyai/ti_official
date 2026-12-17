@@ -540,7 +540,7 @@
 }
 .tp-group-cap svg { color: var(--terracotta); }
 
-/* Clean editorial slot when team-group.jpg has not been added yet */
+/* Clean editorial slot when team-group.webp has not been added yet */
 .tp-group-placeholder {
   position: relative;
   min-height: clamp(260px, 34vw, 390px);
