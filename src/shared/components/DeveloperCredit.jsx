@@ -1,4 +1,4 @@
-// src/shared/components/DeveloperCredit.jsx – the footer's "Developed & maintained by" link,
+// src/shared/components/DeveloperCredit.jsx – the footer's "Meet the developers · View" link,
 // which opens the shared Sheet with the developer's photo and profile links (data/site.js).
 import { useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
@@ -19,9 +19,9 @@ export default function DeveloperCredit() {
   return (
     <>
       <p className="footer-credit">
-        Developed &amp; maintained by{' '}
+        Meet the developers{' '}
         <button type="button" className="footer-link footer-link--accent footer-credit-btn" onClick={() => setOpen(true)} aria-haspopup="dialog">
-          {name}
+          View
         </button>
       </p>
       <AnimatePresence>
@@ -34,7 +34,7 @@ export default function DeveloperCredit() {
             blur={getAssetUrl(photoPath)}
             media={<ImageWithFallback src={photoPath} alt={`Portrait of ${name}`} title={name} />}
           >
-            <span className="badge badge-saffron">Developed &amp; maintained by</span>
+            <span className="badge badge-saffron">Meet the developers</span>
             <h2 id="dev-credit-title" className="modal-title">{name}</h2>
             <p className="ev-sub">{role}</p>
             <p className="dev-sheet-note">Designs, builds and looks after the Think India MANIT Chapter website.</p>

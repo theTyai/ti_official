@@ -1,5 +1,6 @@
 // src/features/events/data/events.js – All Think India MANIT Chapter events.
-// Sort: newest-first where dates are known; undated events after.
+// Sort: core events first (Arena Run, AWS Workshop, Block Printing – also `featured`, so they lead
+// the home preview and Arena Run is the Events page flagship), then the rest newest-first.
 // imagePath: used by the component to attempt a dynamic import.
 // When the file is absent, a parchment placeholder card is shown.
 // Large events with their own detail page live in their own file next to this one and carry a
@@ -9,19 +10,20 @@ import { awsCommunityDayBhopal2026 } from './awsCommunityDayBhopal2026';
 export const EVENTS = [
   awsCommunityDayBhopal2026,
   {
-    id: 'cleanliness-drive',
-    title: 'Cleanliness Drive',
-    subtitle: 'Swachhata Hi Seva 2026 — Jan Bhagidari for Swachhata',
-    category: 'Civic & Social',
-    date: '1 October 2026',
-    venue: 'MANIT Porch, Bhopal',
-    imagePath: '../assets/events/Swatchata.webp',
+    id: 'arena-run',
+    title: 'Arena Run',
+    subtitle: 'Successfully Concluded · High stakes. Absolute focus. Disciplined execution.',
+    category: 'Innovation',
+    date: '24 – 25 February 2026',
+    imagePath: '../assets/events/arena-run.webp',
+    gallery: ['../assets/events/arena-run-3.webp', '../assets/events/arena-run-2.webp'],
     featured: true,
     bullets: [
-      'On the occasion of Gandhi Jayanti, Think India MANIT organized a Swachhata Awareness Drive under the spirit of Jan Bhagidari for Swachhata.',
-      'Students actively participated in a Swachhata Rally, carrying awareness placards and spreading the message of cleanliness, proper waste disposal, and responsible civic behaviour.',
-      'The initiative highlighted that clean surroundings are essential for a safe, healthy, and sustainable society.',
-      'Through collective participation, the campaign encouraged everyone to "Be the Change" and make cleanliness a part of everyday life.',
+      'More than a competition: a platform to test strategic thinking, operational efficiency, and team coordination under pressure.',
+      'Each round demanded clarity of thought, structured planning, and confident decision making.',
+      'We appreciate every team that stepped into the arena with determination and competitive spirit.',
+      'Congratulations to the winning team for exceptional performance and for setting a benchmark of excellence.',
+      'The event may have concluded, but the commitment to leadership, teamwork, and continuous growth carries forward.',
     ],
   },
   {
@@ -41,20 +43,36 @@ export const EVENTS = [
     ],
   },
   {
-    id: 'arena-run',
-    title: 'Arena Run',
-    subtitle: 'Successfully Concluded · High stakes. Absolute focus. Disciplined execution.',
-    category: 'Innovation',
-    date: '24 – 25 February 2026',
-    imagePath: '../assets/events/arena-run.webp',
-    gallery: ['../assets/events/arena-run-3.webp', '../assets/events/arena-run-2.webp'],
+    id: 'block-printing',
+    title: 'Block Printing Workshop',
+    subtitle: 'Our First Step to Design and Making Art',
+    category: 'Cultural',
+    date: '19 October 2024',
+    time: '10 AM – 5 PM',
+    venue: 'LRC, MANIT Bhopal',
+    imagePath: '../assets/events/Block_Printing.webp',
+    featured: true,
+    bullets: [
+      'A hands-on workshop introducing students to the timeless art of block printing.',
+      'Conducted under expert guidance, combining tradition with modern creativity.',
+      'Witnessed participation from 600+ students, showcasing enthusiasm and artistry.',
+      "Revived appreciation for India's rich textile heritage through creative expression.",
+    ],
+  },
+  {
+    id: 'cleanliness-drive',
+    title: 'Cleanliness Drive',
+    subtitle: 'Swachhata Hi Seva 2026 — Jan Bhagidari for Swachhata',
+    category: 'Civic & Social',
+    date: '1 October 2026',
+    venue: 'MANIT Porch, Bhopal',
+    imagePath: '../assets/events/Swatchata.webp',
     featured: false,
     bullets: [
-      'More than a competition: a platform to test strategic thinking, operational efficiency, and team coordination under pressure.',
-      'Each round demanded clarity of thought, structured planning, and confident decision making.',
-      'We appreciate every team that stepped into the arena with determination and competitive spirit.',
-      'Congratulations to the winning team for exceptional performance and for setting a benchmark of excellence.',
-      'The event may have concluded, but the commitment to leadership, teamwork, and continuous growth carries forward.',
+      'On the occasion of Gandhi Jayanti, Think India MANIT organized a Swachhata Awareness Drive under the spirit of Jan Bhagidari for Swachhata.',
+      'Students actively participated in a Swachhata Rally, carrying awareness placards and spreading the message of cleanliness, proper waste disposal, and responsible civic behaviour.',
+      'The initiative highlighted that clean surroundings are essential for a safe, healthy, and sustainable society.',
+      'Through collective participation, the campaign encouraged everyone to "Be the Change" and make cleanliness a part of everyday life.',
     ],
   },
   {
@@ -100,23 +118,6 @@ export const EVENTS = [
       'Blended tradition with modern flair through creative styling and performance.',
       'Drew energetic participation, filling the campus with colour and enthusiasm.',
       'Promoted self-expression, pride, and unity through fashion and culture.',
-    ],
-  },
-  {
-    id: 'block-printing',
-    title: 'Block Printing Workshop',
-    subtitle: 'Our First Step to Design and Making Art',
-    category: 'Cultural',
-    date: '19 October 2024',
-    time: '10 AM – 5 PM',
-    venue: 'LRC, MANIT Bhopal',
-    imagePath: '../assets/events/Block_Printing.webp',
-    featured: false,
-    bullets: [
-      'A hands-on workshop introducing students to the timeless art of block printing.',
-      'Conducted under expert guidance, combining tradition with modern creativity.',
-      'Witnessed participation from 600+ students, showcasing enthusiasm and artistry.',
-      "Revived appreciation for India's rich textile heritage through creative expression.",
     ],
   },
   {

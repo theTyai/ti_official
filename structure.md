@@ -94,7 +94,7 @@ flowchart TD
 
 ### Links and contact details — `src/shared/data/site.js`
 `JOIN_FORM_URL`, `INSTAGRAM_URL`, `INSTAGRAM_HANDLE`, `CONTACT_EMAIL`. Adding a `JOIN_FORM_URL` switches the Join band and Sampark page to **Apply to Join**.
-`DEVELOPER` fills the footer's "Developed & maintained by" popup (name, role, photo in `src/assets/team/`, LinkedIn URL, Instagram handle).
+`DEVELOPER` fills the footer's "Meet the developers" popup (name, role, photo in `src/assets/team/`, LinkedIn URL, Instagram handle).
 
 ### Joining steps — `src/shared/data/join.js`
 `JOIN_STEPS` is shown both on the home page (#join) and on the Sampark page. Edit it once here.
