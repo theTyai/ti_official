@@ -1,12 +1,16 @@
 // src/features/intro/GlobeScene.jsx
 // The 3D part of the intro, one Three.js scene on one clock (`startAt`):
-//   0.0–1.5 s  a dotted globe turns until India faces you, glowing saffron, and the camera pushes in;
-//   1.3–2.6 s  the globe dissolves into a raised 3D India: a slab topped with the Amer Fort
+//   0.0–1.7 s  a dotted globe turns until India faces you, glowing saffron, while the camera flies
+//              in. The globe is sized and placed so its India sits exactly where the flat map
+//              appears, so the hand-over is a dissolve in place, not a cut;
+//   1.2–2.6 s  the globe dissolves into a raised 3D India: a slab topped with the Amer Fort
 //              photograph, a saffron outline drawing itself, tricolour edges and contour
 //              layers floating up off the land, over a survey grid; the camera tilts to a 3/4 view;
 //   2.1–3.1 s  arcs of light rise from Delhi, Mumbai, Kolkata and Chennai and land on Bhopal;
 //   2.9–3.6 s  a pin drops onto MANIT, a chakra turns, ripples spread and a beam of light rises;
 //   3.6 s →    the camera pulls back and slowly orbits while the brand is shown over it.
+// The camera follows one continuous path the whole time (distance, tilt, lean and orbit are
+// each eased, never switched), so there is no jump between the stages.
 // Loaded lazily; the intro falls back to its 2D scene if this fails.
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
@@ -34,6 +38,9 @@ const CITIES = [
   { name: 'CHENNAI', x: 338, y: 706 },
 ];
 const SLAB = 0.07;
+// The map's centre in lon/lat, and the globe radius at which one degree on the globe matches
+// the map's scale (~0.062 units per degree), so globe-India and map-India line up.
+const MAP_LON = 82.8, MAP_LAT = 22.75, GLOBE_R = 3.9;
 
 function toXYZ(lon, lat, r = 1) {
   const la = lat * DEG, lo = lon * DEG;
@@ -146,15 +153,17 @@ export default function GlobeScene({ startAt, onReady }) {
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0x170f0a, 6, 14);
     const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
-    camera.position.set(0, 0, 3.6);
     const tex = dotTexture();
     const fades = []; // [material, baseOpacity, group] for cross-fading the two stages
     const reg = (m, group) => { m.transparent = true; fades.push([m, m.opacity, group]); return m; };
 
     /* ------------------------------ Stage 1: globe ------------------------------ */
+    // The globe's front surface touches the map plane (z = 0) right where the map will appear.
     const tilt = new THREE.Group();
     const spin = new THREE.Group();
     tilt.add(spin);
+    tilt.scale.setScalar(GLOBE_R);
+    tilt.position.z = -GLOBE_R;
     scene.add(tilt);
     spin.add(new THREE.Mesh(new THREE.SphereGeometry(0.995, 64, 48), reg(new THREE.MeshBasicMaterial({ color: 0x24170f }), 'g')));
     const atmoMat = new THREE.ShaderMaterial({
@@ -170,9 +179,9 @@ export default function GlobeScene({ startAt, onReady }) {
     const gratGeo = new THREE.BufferGeometry();
     gratGeo.setAttribute('position', new THREE.Float32BufferAttribute(grat, 3));
     spin.add(new THREE.LineSegments(gratGeo, reg(new THREE.LineBasicMaterial({ color: 0xD8C2A2, opacity: 0.08 }), 'g')));
-    const land = pointsFrom(LAND, 1.004, 0xD8C2A2, small ? 0.022 : 0.018, tex, 0.55); reg(land.material, 'g'); spin.add(land);
-    const indiaDots = pointsFrom(INDIA_DOTS, 1.006, 0xE99A36, 0.02, tex, 0.95); reg(indiaDots.material, 'g'); spin.add(indiaDots);
-    const gOutline = pointsFrom(INDIA_OUTLINE, 1.01, 0xFF9933, 0.05, tex, 0.9, true); reg(gOutline.material, 'g'); spin.add(gOutline);
+    const land = pointsFrom(LAND, 1.004, 0xD8C2A2, (small ? 0.026 : 0.022) * GLOBE_R, tex, 0.65); reg(land.material, 'g'); spin.add(land);
+    const indiaDots = pointsFrom(INDIA_DOTS, 1.006, 0xE99A36, 0.02 * GLOBE_R, tex, 0.95); reg(indiaDots.material, 'g'); spin.add(indiaDots);
+    const gOutline = pointsFrom(INDIA_OUTLINE, 1.01, 0xFF9933, 0.05 * GLOBE_R, tex, 0.9, true); reg(gOutline.material, 'g'); spin.add(gOutline);
     const gl = [];
     for (let i = 0; i < INDIA_OUTLINE.length / 2; i++) gl.push(new THREE.Vector3(...toXYZ(INDIA_OUTLINE[i * 2], INDIA_OUTLINE[i * 2 + 1], 1.009)));
     spin.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(gl), reg(new THREE.LineBasicMaterial({ color: 0xFFB45C, opacity: 0.95 }), 'g')));
@@ -195,7 +204,8 @@ export default function GlobeScene({ startAt, onReady }) {
     map.add(grid);
 
     // The land: a slab topped with the Amer Fort photograph, bronze sides
-    const photo = new THREE.TextureLoader().load(amerFort);
+    // Upload the photo to the GPU as soon as it arrives, not on the frame the map first shows.
+    const photo = new THREE.TextureLoader().load(amerFort, (t) => renderer.initTexture(t));
     photo.colorSpace = THREE.SRGBColorSpace;
     photo.wrapS = photo.wrapT = THREE.ClampToEdgeWrapping;
     photo.repeat.set(1 / 2.2, 1 / 2.6); photo.offset.set(0.5, 0.4); // crop to the fort, not the sky
@@ -313,53 +323,48 @@ export default function GlobeScene({ startAt, onReady }) {
 
     const tanH = Math.tan(17.5 * DEG);
     const lookTarget = new THREE.Vector3();
-    const L = 80, PHI = 22, START_LON = -25;
+    const START_LON = 15;
+    // Orbit angle whose speed ramps up over a second instead of starting abruptly.
+    const orbitAt = (t) => { const x = t - 1.3; return x <= 0 ? 0 : x < 1 ? (x * x) / 2 : x - 0.5; };
     let raf = 0;
 
-    const frame = () => {
-      raf = requestAnimationFrame(frame);
-      if (document.hidden) return;
-      const t = Math.max(0, (performance.now() - startAt()) / 1000);
+    const draw = (t) => {
       const asp = Math.min(1, camera.aspect);
 
-      // Globe: turn, push in, dissolve
-      const turn = ease(span(t, 0, 1.2));
-      spin.rotation.y = -(START_LON + (L - START_LON) * turn) * DEG;
-      tilt.rotation.x = (8 + (PHI - 8) * turn) * DEG;
-      const fitZ = Math.max(3.6, 1.15 / (tanH * asp));
-      const gFade = 1 - span(t, 1.15, 1.6);
-      const mFade = span(t, 1.25, 1.75);
+      // Globe: turn until India faces the camera, then dissolve into the map in place.
+      const turn = ease(span(t, 0, 1.3));
+      spin.rotation.y = -(START_LON + (MAP_LON - START_LON) * turn) * DEG;
+      tilt.rotation.x = (8 + (MAP_LAT - 8) * turn) * DEG;
+      const gFade = 1 - span(t, 1.2, 1.8);
+      const mFade = span(t, 1.15, 1.7);
       tilt.visible = gFade > 0.001;
-      tilt.scale.setScalar(1 + span(t, 1.0, 1.6) * 0.6);
       atmoMat.uniforms.k.value = gFade;
       map.visible = mFade > 0.001;
       fades.forEach(([m, base, grp]) => { m.opacity = base * (grp === 'g' ? gFade : mFade); });
 
-      // Camera: globe push-in, then a top-down map that tilts to a 3/4 view, leans to Bhopal,
-      // and finally pulls back into a slow orbit behind the brand.
-      const mapZ = Math.max(1.12 / tanH, 1.02 / (tanH * asp));
-      const push = ease(span(t, 0.8, 1.5));
-      const tiltK = ease(span(t, 1.45, 2.9));
-      const focus = ease(span(t, 2.6, 3.6));
+      // Camera: one path. Distance flies in geometrically (an even-feeling zoom) from the whole
+      // globe to the map framing, while the view tilts from straight down to 3/4, leans to
+      // Bhopal, then pulls back into a slow orbit behind the brand.
+      const farD = (GLOBE_R * 1.18) / (tanH * asp) - GLOBE_R;
+      const mapD = Math.max(1.12 / tanH, 1.02 / (tanH * asp)) * 1.12;
+      const zoom = ease(span(t, 0.1, 1.75));
+      const tiltK = ease(span(t, 1.3, 2.9));
+      const focus = ease(span(t, 2.5, 3.6));
       const back = ease(span(t, TIMING.BRAND, TIMING.BRAND + 1.6));
-      const orbit = (t - 1.45) * 0.07 * (t > 1.45 ? 1 : 0) + back * 0.25;
-      if (t < 1.4) {
-        camera.position.set(0, -0.04 * push, lerp(fitZ, fitZ * 0.55, push));
-        camera.up.set(0, 1, 0);
-        camera.lookAt(0, 0, 0);
-      } else {
-        const dist = mapZ * lerp(1.12, 1.16, tiltK) * lerp(1, 0.84, focus) * lerp(1, 1.2, back);
-        const elev = lerp(89, small ? 58 : 50, tiltK) * DEG + back * 6 * DEG;
-        const az = -Math.PI / 2 + orbit;
-        lookTarget.set(lerp(0, B.x * 0.55, focus) * (1 - back * 0.6), lerp(0, B.y * 0.55, focus) * (1 - back * 0.6), 0);
-        camera.position.set(
-          lookTarget.x + Math.cos(az) * Math.cos(elev) * dist,
-          lookTarget.y + Math.sin(az) * Math.cos(elev) * dist,
-          Math.sin(elev) * dist,
-        );
-        camera.up.set(0, 1, 0);
-        camera.lookAt(lookTarget);
-      }
+      const dist = farD * Math.pow(mapD / farD, zoom) * lerp(1, 1.16 / 1.12, tiltK) * lerp(1, 0.84, focus) * lerp(1, 1.2, back);
+      const elev = lerp(90, small ? 58 : 50, tiltK) * DEG + back * 6 * DEG;
+      const az = -Math.PI / 2 + orbitAt(t) * 0.07 + back * 0.25;
+      lookTarget.set(lerp(0, B.x * 0.55, focus) * (1 - back * 0.6), lerp(0, B.y * 0.55, focus) * (1 - back * 0.6), 0);
+      camera.position.set(
+        lookTarget.x + Math.cos(az) * Math.cos(elev) * dist,
+        lookTarget.y + Math.sin(az) * Math.cos(elev) * dist,
+        Math.sin(elev) * dist,
+      );
+      camera.up.set(0, 1, 0);
+      camera.lookAt(lookTarget);
+      // Fog follows the camera so the globe's far side fades but the front never does.
+      scene.fog.near = dist + 2;
+      scene.fog.far = dist + 10;
 
       // Map build
       map.position.z = lerp(-0.25, 0, outExpo(span(t, 1.25, 2.1)));
@@ -405,9 +410,21 @@ export default function GlobeScene({ startAt, onReady }) {
       rim.position.set(B.x + Math.cos(t * 0.8) * 0.6, B.y + Math.sin(t * 0.8) * 0.6, 0.5);
 
       dustPts.rotation.z = t * 0.03;
+      dustPts.material.opacity = 0.45 * span(t, 0.9, 1.7);
       renderer.render(scene, camera);
     };
-    renderer.render(scene, camera);
+
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      if (document.hidden) return;
+      const s0 = startAt();
+      draw(s0 ? Math.max(0, (performance.now() - s0) / 1000) : 0);
+    };
+    // Compile every shader up front (both stages), so the globe-to-map hand-over never
+    // stalls on a first-use compile mid-flight.
+    map.visible = true;
+    renderer.compile(scene, camera);
+    draw(0);
     onReady?.();
     frame();
 
