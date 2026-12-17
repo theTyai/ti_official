@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/theTyai/ti_official#readme",
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vitejs/plugin-react": "^6.1.2",
     "framer-motion": "^14.0.0",
     "lucide-react": "^1.52.0",
