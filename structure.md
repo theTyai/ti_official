@@ -121,7 +121,9 @@ Add the story to `BUZZ_ITEMS` (image in `src/assets/buzz/`), give it a category 
 Add `{ id, name, designation, imagePath }` and put the portrait in `src/assets/guests/`. The Guests page groups guests by keywords in `designation` and links events that mention their name.
 
 ### Leadership & Team — `src/features/team/team.js`
-Edit `INSTITUTE_DIRECTOR`, `INSTITUTE_DEANS`, `FACULTY_COORDINATOR` and `STUDENT_TEAM`. Portraits live in `src/assets/team/`. Dropping a group photo at `src/assets/team/team-group.webp` fills the group photo slot on `#/team`.
+Edit `INSTITUTE_DIRECTOR`, `INSTITUTE_DEANS`, `FACULTY_COORDINATOR`, `STUDENT_TEAM` and `CORE_TEAM`. Portraits live in `src/assets/team/`.
+- `CORE_TEAM` is the current session's core team (`CORE_TEAM_SESSION`), in announcement order; the first `CORE_TEAM_LEADS` people get the larger cards. Each person can have `photo`, `instagram` (handle) and `linkedin` (URL). Without a photo the card shows initials; the links appear over the photo on hover.
+- Heritage photos in `src/assets/heritage/` are Madhya Pradesh monuments from Wikimedia Commons; their credits and licences are in `src/assets/heritage/CREDITS.md`.
 
 ### Images — `src/shared/utils/assets.js`
 Every file in `src/assets/` is bundled. Data files refer to images by path (`'../assets/events/aws.webp'`) or by file name. Use unique file names and prefer `.webp` (convert large PNG/JPG first; a 300 KB PNG poster is about 20–40 KB as WebP).

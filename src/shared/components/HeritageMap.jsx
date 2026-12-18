@@ -1,12 +1,12 @@
 // src/shared/components/HeritageMap.jsx
 // The hero's signature artwork: India drawn as a window onto heritage architecture
-// (Amer Fort, from the chapter's own deck), framed by an eight-point jaali star and
+// (Man Mandir Palace, Gwalior Fort, Madhya Pradesh), framed by an eight-point jaali star and
 // fine concentric rings, with a misregistered tricolour outline and the Ashoka chakra
 // marking MANIT Bhopal. Pure SVG, so it is crisp at any size and cheap to animate.
 import { useId } from 'react';
 import { motion } from 'framer-motion';
 import { INDIA_PATH, BHOPAL } from '../data/indiaPath';
-import amerFort from '../../assets/heritage/amer-fort.webp';
+import gwaliorFort from '../../assets/heritage/gwalior-fort.webp';
 
 const EASE = [0.16, 1, 0.3, 1];
 const CX = 399;
@@ -65,7 +65,7 @@ export default function HeritageMap({ animate = true, labels = true, ambient = t
   // repainted: the frame and orbits turn as whole elements on the GPU, the map with its
   // photograph stays still, and the light trace and chakra live on a light overlay.
   return (
-    <div className={`heritage-map ${className}`} role="img" aria-label="Map of India showing Bhopal, filled with an image of Amer Fort">
+    <div className={`heritage-map ${className}`} role="img" aria-label="Map of India showing Bhopal, filled with an image of Gwalior Fort">
       {/* Geometric frame: rings + eight-point star, turning very slowly */}
       <motion.div className="hm-layer-wrap" {...fade(0.1, { from: { scale: 0.9 }, to: { scale: 1 } })}>
         {layer('hm-spin', (
@@ -107,7 +107,7 @@ export default function HeritageMap({ animate = true, labels = true, ambient = t
           <motion.g {...fade(0.55, { from: { scale: 0.96 }, to: { scale: 1 } })} style={{ transformOrigin: `${CX}px ${CY}px` }}>
             <g clipPath={`url(#${clip})`}>
               <rect x="30" y="40" width="740" height="810" fill="#EDE1D0" />
-              <image href={amerFort} x="-10" y="20" width="820" height="840" preserveAspectRatio="xMidYMid slice" />
+              <image href={gwaliorFort} x="-10" y="20" width="820" height="840" preserveAspectRatio="xMidYMid slice" />
               <rect x="30" y="40" width="740" height="810" fill={`url(#${tone})`} />
               <rect x="30" y="40" width="740" height="810" fill="#F3EBDD" opacity="0.08" />
             </g>

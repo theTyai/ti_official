@@ -3,7 +3,7 @@
 //   0.0–1.7 s  a dotted globe turns until India faces you, glowing saffron, while the camera flies
 //              in. The globe is sized and placed so its India sits exactly where the flat map
 //              appears, so the hand-over is a dissolve in place, not a cut;
-//   1.2–2.6 s  the globe dissolves into a raised 3D India: a slab topped with the Amer Fort
+//   1.2–2.6 s  the globe dissolves into a raised 3D India: a slab topped with the Gwalior Fort
 //              photograph, a saffron outline drawing itself, tricolour edges and contour
 //              layers floating up off the land, over a survey grid; the camera tilts to a 3/4 view;
 //   2.1–3.1 s  arcs of light rise from Delhi, Mumbai, Kolkata and Chennai and land on Bhopal;
@@ -16,7 +16,7 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { LAND, INDIA_DOTS, INDIA_OUTLINE } from './globeData';
 import { INDIA_PATH, BHOPAL } from '../../shared';
-import amerFort from '../../assets/heritage/amer-fort.webp';
+import gwaliorFort from '../../assets/heritage/gwalior-fort.webp';
 
 const DEG = Math.PI / 180;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -203,9 +203,9 @@ export default function GlobeScene({ startAt, onReady }) {
     grid.material.transparent = true; grid.material.opacity = 0;
     map.add(grid);
 
-    // The land: a slab topped with the Amer Fort photograph, bronze sides
+    // The land: a slab topped with the Gwalior Fort photograph, bronze sides
     // Upload the photo to the GPU as soon as it arrives, not on the frame the map first shows.
-    const photo = new THREE.TextureLoader().load(amerFort, (t) => renderer.initTexture(t));
+    const photo = new THREE.TextureLoader().load(gwaliorFort, (t) => renderer.initTexture(t));
     photo.colorSpace = THREE.SRGBColorSpace;
     photo.wrapS = photo.wrapT = THREE.ClampToEdgeWrapping;
     photo.repeat.set(1 / 2.2, 1 / 2.6); photo.offset.set(0.5, 0.4); // crop to the fort, not the sky

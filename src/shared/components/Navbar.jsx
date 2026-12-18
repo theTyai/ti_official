@@ -5,7 +5,7 @@ import logoImg from '../../assets/logo.jpg';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useDialog } from '../hooks/useDialog';
 import { useApp } from '../context';
-import archImg from '../../assets/heritage/arch-cenotaphs.webp';
+import archImg from '../../assets/heritage/sanchi-gateway.webp';
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE } from '../data/site';
 
 // Pages have their own URLs; "Home" and "Why Us" are places on the home page.

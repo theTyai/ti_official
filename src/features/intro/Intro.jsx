@@ -3,7 +3,7 @@
 // internal navigation:
 //   1. a dotted 3D globe turns until India faces you, glowing saffron;
 //   2. India is drawn as a glowing outline over a lat/long grid, filled with contour
-//      lines and the Amer Fort heritage photograph, with the tricolour edges of the hero map;
+//      lines and the Gwalior Fort heritage photograph, with the tricolour edges of the hero map;
 //   3. trails of light run from Delhi, Mumbai, Kolkata and Chennai and converge on Bhopal,
 //      where a pin lands on MANIT, the chakra turns and ripples spread;
 //   4. the map recedes and THINK INDIA × MANIT BHOPAL CHAPTER is revealed,
@@ -13,7 +13,7 @@ import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } f
 import { motion, MotionConfig } from 'framer-motion';
 import { INDIA_PATH, BHOPAL } from '../../shared';
 import logoImg from '../../assets/logo.jpg';
-import amerFort from '../../assets/heritage/amer-fort.webp';
+import gwaliorFort from '../../assets/heritage/gwalior-fort.webp';
 
 const GlobeScene = lazy(() => import('./GlobeScene'));
 // Keep in step with TIMING in GlobeScene.jsx (seconds on the 3D clock).
@@ -117,7 +117,7 @@ function MapScene({ size, delay }) {
         <g clipPath="url(#intro-india)">
           <rect x="-40" y="-20" width="880" height="930" fill="#22160F" />
           <motion.image
-            href={amerFort} x="-10" y="20" width="820" height="840" preserveAspectRatio="xMidYMid slice"
+            href={gwaliorFort} x="-10" y="20" width="820" height="840" preserveAspectRatio="xMidYMid slice"
             initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 0.55, scale: 1 }}
             transition={{ delay: d(0.65), duration: 1.6, ease: EASE }}
             style={{ transformOrigin: '400px 440px' }}

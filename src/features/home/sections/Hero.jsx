@@ -7,8 +7,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowDown } from 'lucide-react';
 import { HeritageMap, useApp } from '../../../shared';
-import hawaMahal from '../../../assets/heritage/hawa-mahal.webp';
-import chhatriDome from '../../../assets/heritage/chhatri-dome.webp';
+import khajuraho from '../../../assets/heritage/khajuraho-temple.webp';
+import orchhaChhatri from '../../../assets/heritage/orchha-chhatri.webp';
 
 const EASE = [0.16, 1, 0.3, 1];
 // Entrances wait for the intro to finish (`on`), then play in sequence.
@@ -57,8 +57,8 @@ export default function Hero() {
           </motion.div>
 
           <motion.div className="hero-strip" aria-hidden="true" {...rise(on, 1.15)}>
-            <span className="chev"><img src={hawaMahal} alt="" width="120" height="220" /></span>
-            <span className="chev"><img src={chhatriDome} alt="" width="120" height="220" /></span>
+            <span className="chev"><img src={khajuraho} alt="" width="120" height="220" /></span>
+            <span className="chev"><img src={orchhaChhatri} alt="" width="120" height="220" /></span>
             <span className="hero-shloka" lang="sa">॥ वसुधैव कुटुम्बकम् ॥<small>The world is one family</small></span>
           </motion.div>
         </div>

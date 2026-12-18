@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { Landmark, Feather, Users, ArrowRight } from 'lucide-react';
 import { STAT, useApp, ImageWithFallback, SectionHeader, Reveal, Stagger, StaggerItem, imageReveal } from '../../../shared';
-import amerFort from '../../../assets/heritage/amer-fort.webp';
+import gwaliorFort from '../../../assets/heritage/gwalior-fort.webp';
 
 const PILLARS = [
   {
@@ -66,8 +66,8 @@ export default function About() {
             viewport={{ once: true, amount: 0.3 }}
             variants={imageReveal}
           >
-            <img src={amerFort} alt="Amer Fort, Jaipur" width="736" height="920" loading="lazy" />
-            <figcaption>Amer Fort, Jaipur</figcaption>
+            <img src={gwaliorFort} alt="Man Mandir Palace, Gwalior Fort" width="736" height="920" loading="lazy" />
+            <figcaption>Man Mandir Palace, Gwalior Fort</figcaption>
           </motion.figure>
 
           <Stagger className="about-pillars" stagger={0.12}>

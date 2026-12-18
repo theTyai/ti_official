@@ -98,13 +98,6 @@ export const FACULTY_COORDINATOR = {
 };
 
 export const STUDENT_TEAM = {
-  groupPhotoPath: '../assets/team/team-group.webp',
-  groupPhotoAlt: 'Think India MANIT Bhopal student team members gathered on campus',
-  groupCaption: 'Think India MANIT Bhopal — Student Chapter Collective',
-  studentCoordinators: [
-    { name: 'Gauransh Pandey', role: 'Student Coordinator' },
-    { name: 'Satish Bharti', role: 'Student Coordinator' },
-  ],
   lead: 'Driven by student volunteers across undergraduate, postgraduate, and doctoral programmes at MANIT Bhopal.',
   paragraphs: [
     'Think India MANIT brings together engineering, architecture, planning, and science students who unite academic rigour with civic commitment and cultural consciousness.',
@@ -117,3 +110,48 @@ export const STUDENT_TEAM = {
     { name: 'Civic & Campus Outreach', desc: 'Voter awareness, Swachhata drives, and community service.' },
   ],
 };
+
+// Core team for the current session, in the order of the official announcement.
+// The first three (Coordinator and Co-Coordinators) are shown as larger lead cards.
+// Optional per person: photo (path in src/assets/team/), instagram (handle, no @), linkedin (URL).
+// Without a photo the card shows the person's initials; links only appear when filled in.
+export const CORE_TEAM_SESSION = '2026–27';
+export const CORE_TEAM_LEADS = 3;
+export const CORE_TEAM = [
+  { name: 'Mohd Aftab', role: 'Coordinator' },
+  { name: 'Yash Agrawal', role: 'Co-Coordinator' },
+  { name: 'Sumit Kumar', role: 'Co-Coordinator' },
+  { name: 'Rishikant Verma', role: 'Finance Head' },
+  { name: 'Shivansh Goyal', role: 'External Affairs Head' },
+  { name: 'Mayank Belwanshi', role: 'Literary Head' },
+  { name: 'Aradhna Gupta', role: 'General Secretary' },
+  { name: 'Farheen Ahmed', role: 'General Secretary' },
+  { name: 'Ritika Rani Ujjainia', role: 'Event Management Head' },
+  { name: 'Saziya Khanam', role: 'Event Management Head' },
+  { name: 'Piyush Baghel', role: 'Treasurer' },
+  { name: 'Kanishka Ahujani', role: 'Design Head' },
+  { name: 'Manya Agrawal', role: 'Design Lead' },
+  { name: 'Sakshi Yadav', role: 'Social Media Head' },
+  { name: 'Ashutosh Rai', role: 'Social Media Lead' },
+  { name: 'Ankit Kumar Gautam', role: 'Social Media Lead' },
+  { name: 'Jaza Afroz Fatima', role: 'Public Relations Head' },
+  { name: 'Aryan Singh', role: 'Public Relations Head' },
+  { name: 'Shivangi Chaudhary', role: 'Public Relations Lead' },
+  { name: 'Tushar Kumar Purvey', role: 'Sponsorship Head' },
+  { name: 'Saksham Sahu', role: 'Sponsorship Head' },
+  { name: 'Rajat Pratap Singh', role: 'Sponsorship Lead' },
+  { name: 'Dhondi Koustubha Amulya', role: 'Content Head' },
+  { name: 'N. Shree Vidhya Reddy', role: 'Content Lead' },
+  { name: 'Garvit Jain', role: 'Executive Head' },
+  { name: 'Mohit Mogre', role: 'Executive Head' },
+  { name: 'Raxit Deep Meghwal', role: 'Event Management Lead' },
+  { name: 'Yug Bhardwaj', role: 'Event Management Lead' },
+  { name: 'Ashish Mishra', role: 'Web Developer Head', photo: '../assets/team/ashish-mishra.webp', instagram: 'its.ashish_mishra', linkedin: 'https://www.linkedin.com/in/thetyai/' },
+  { name: 'Aditya Barnwal', role: 'Web Developer Lead' },
+  { name: 'Aquib Arshad', role: 'Photography Head' },
+  { name: 'Harshit Choudhary', role: 'Photography Lead' },
+  { name: 'Megha Patidar', role: 'Creative Head' },
+  { name: 'Vedant Pateriya', role: 'Video Editing Head' },
+  { name: 'Ujjwal Varshney', role: 'Logistics Head' },
+  { name: 'Siddhant Singhal', role: 'External Affairs Lead' },
+];

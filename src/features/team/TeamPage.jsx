@@ -1,19 +1,21 @@
 // src/features/team/TeamPage.jsx – #/team. Think India MANIT Bhopal – Our Leadership & Team.
 // Presents verified MANIT institutional leadership (Director & 6 Deans), the Faculty
-// Coordinator spotlight, and the Think India student team showcase using frosted
+// Coordinator spotlight, and the Think India core team (./CoreTeam) using frosted
 // glassmorphism cards styled in saffron, white, green, and Ashoka navy.
 import { motion } from 'framer-motion';
 import {
-  ArrowRight, Award, Building2, Camera, Compass, ExternalLink, GraduationCap,
+  ArrowRight, Award, Building2, Compass, ExternalLink, GraduationCap,
   Landmark, Mail, ShieldCheck, Sparkles, Users,
 } from 'lucide-react';
-import { PageHero, Mandala, Toran, Reveal, SectionHeader, Stagger, StaggerItem, EASE_OUT, fadeUp, imageReveal, INSTAGRAM_HANDLE, INSTAGRAM_URL, getAssetUrl, useApp } from '../../shared';
+import { PageHero, Mandala, Toran, Reveal, SectionHeader, Stagger, StaggerItem, EASE_OUT, fadeUp, getAssetUrl, useApp } from '../../shared';
 import {
   FACULTY_COORDINATOR,
   INSTITUTE_DEANS,
   INSTITUTE_DIRECTOR,
   STUDENT_TEAM,
+  CORE_TEAM_SESSION,
 } from './team';
+import CoreTeam from './CoreTeam';
 
 function ExtBadge({ href, label }) {
   if (!href) return null;
@@ -29,7 +31,6 @@ export default function TeamPage() {
   const { navigate } = useApp();
   const directorImg = getAssetUrl(INSTITUTE_DIRECTOR.imagePath);
   const coordImg = getAssetUrl(FACULTY_COORDINATOR.imagePath);
-  const groupPhoto = getAssetUrl(STUDENT_TEAM.groupPhotoPath);
 
   return (
     <div className="page-wrap tp">
@@ -254,76 +255,24 @@ export default function TeamPage() {
             desc="Students across departments at MANIT Bhopal working together to turn ideas into national action."
           />
 
-          {/* Full-width Group Photograph Showcase */}
-          <motion.figure
-            className="tp-glass tp-group"
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={imageReveal}
-          >
-            <span className="tp-tri" aria-hidden="true" />
-            {groupPhoto ? (
-              <>
-                <div className="tp-group-img">
-                  <img
-                    src={groupPhoto}
-                    alt={STUDENT_TEAM.groupPhotoAlt}
-                    width="1400"
-                    height="620"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <figcaption className="tp-group-cap">
-                  <Users size={16} aria-hidden="true" />
-                  <span>{STUDENT_TEAM.groupCaption}</span>
-                </figcaption>
-              </>
-            ) : (
-              <div className="tp-group-placeholder" role="img" aria-label={STUDENT_TEAM.groupPhotoAlt}>
-                <Mandala className="tp-group-mandala" />
-                <div className="tp-group-ph-inner">
-                  <span className="tp-pill tp-pill--saffron">
-                    <Camera size={14} aria-hidden="true" />
-                    Team Group Photograph Slot
-                  </span>
-                  <h3>Think India MANIT Student Team</h3>
-                  <p>
-                    Place an authentic team group photograph at <code>src/assets/team/team-group.webp</code> to display the full-width chapter portrait here automatically.
-                  </p>
-                  <a className="tp-ext tp-ext--light" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                    <span>See team moments on {INSTAGRAM_HANDLE}</span>
-                    <ExternalLink size={13} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            )}
-          </motion.figure>
+          {/* Core team for the current session */}
+          <div className="tp-subhead">
+            <Users size={16} aria-hidden="true" />
+            <h3>Core Team · Session {CORE_TEAM_SESSION}</h3>
+          </div>
+          <CoreTeam />
 
           {/* Student Members Introduction + Wings */}
           <div className="tp-student-grid">
             <Reveal className="tp-glass tp-student-copy">
               <span className="tp-pill tp-pill--navy">
                 <Users size={13} aria-hidden="true" />
-                Student Members &amp; Coordinators
+                Student Members
               </span>
               <h3>{STUDENT_TEAM.lead}</h3>
               {STUDENT_TEAM.paragraphs.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-
-              <div className="tp-student-coords">
-                <span className="tp-coords-label">Verified Student Coordinators (manit.ac.in)</span>
-                <div className="tp-coords-list">
-                  {STUDENT_TEAM.studentCoordinators.map((c) => (
-                    <div key={c.name} className="tp-coord-chip">
-                      <b>{c.name}</b>
-                      <span>{c.role}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               <div className="tp-student-cta">
                 <button type="button" className="btn btn-primary" onClick={() => navigate('sampark')}>
