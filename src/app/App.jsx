@@ -5,6 +5,7 @@
 // page changes are instant.
 import { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { MotionConfig, AnimatePresence, motion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar, Footer, GlobalBackground, PageCurtain, ScrollProgress, BackToTop, EASE_OUT, AppContext, parseHash, hashFor } from '../shared';
 import { HomePage, scrollToSection } from '../features/home';
 import { EventPromo, loadEventsPage } from '../features/events';
@@ -167,6 +168,7 @@ export default function App() {
             <Intro onReveal={revealPage} onDone={endIntro} />
           )}
         </div>
+        <Analytics />
       </MotionConfig>
     </AppContext.Provider>
   );
