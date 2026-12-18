@@ -14,9 +14,10 @@ export const EVENTS = [
     title: 'Arena Run',
     subtitle: 'Successfully Concluded · High stakes. Absolute focus. Disciplined execution.',
     category: 'Innovation',
-    date: '24 – 25 February 2026',
-    imagePath: '../assets/events/arena-run.webp',
-    gallery: ['../assets/events/arena-run-3.webp', '../assets/events/arena-run-2.webp'],
+    date: '24 – 25 January 2026',
+    venue: 'NTB, MANIT Bhopal',
+    imagePath: '../assets/events/arena-run-poster.webp',
+    gallery: ['../assets/events/arena-run.webp', '../assets/events/arena-run-3.webp', '../assets/events/arena-run-2.webp'],
     featured: true,
     bullets: [
       'More than a competition: a platform to test strategic thinking, operational efficiency, and team coordination under pressure.',

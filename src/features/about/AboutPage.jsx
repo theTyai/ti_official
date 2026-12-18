@@ -5,10 +5,10 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Landmark, Feather, Users, Smartphone, Vote, Cpu } from 'lucide-react';
 import { PageHero, ArchFrame, Toran, SectionHeader, Reveal, Stagger, StaggerItem, fadeUp, imageReveal, EASE_OUT, STATS, STAT, useApp } from '../../shared';
 import { EVENTS } from '../events';
-import amerFort from '../../assets/heritage/amer-fort.webp';
-import hawaMahal from '../../assets/heritage/hawa-mahal.webp';
-import jaisalmer from '../../assets/heritage/jaisalmer-tower.webp';
-import chhatriDome from '../../assets/heritage/chhatri-dome.webp';
+import gwaliorFort from '../../assets/heritage/gwalior-fort.webp';
+import khajuraho from '../../assets/heritage/khajuraho-temple.webp';
+import gwaliorTower from '../../assets/heritage/gwalior-tower.webp';
+import orchhaChhatri from '../../assets/heritage/orchha-chhatri.webp';
 
 const PRINCIPLES = [
   {
@@ -31,22 +31,22 @@ const PRINCIPLES = [
 const PILLARS = [
   {
     icon: Landmark,
-    img: hawaMahal,
-    alt: 'Hawa Mahal, Jaipur',
+    img: khajuraho,
+    alt: 'Kandariya Mahadeva Temple, Khajuraho',
     title: 'National development',
     text: 'Through meaningful events and workshops, we help students value our nation and work towards its progress.',
   },
   {
     icon: Feather,
-    img: jaisalmer,
-    alt: 'Carved sandstone tower, Jaisalmer',
+    img: gwaliorTower,
+    alt: 'Tower of Man Mandir Palace, Gwalior Fort',
     title: 'Cultural identity',
     text: "Instigated by the dream of fusing minds with character, the society identifies students with India's rich cultural, spiritual, and intellectual past.",
   },
   {
     icon: Users,
-    img: chhatriDome,
-    alt: 'Chhatri dome against the sky',
+    img: orchhaChhatri,
+    alt: 'Royal chhatri of Bir Singh Deo, Orchha',
     title: 'Student participation',
     text: 'Think India has evolved into an intimate community of ideas in action.',
   },
@@ -77,7 +77,7 @@ export default function AboutPage() {
           desc="Think India is a dynamic student movement committed to nurturing nationally inclined, socially committed, and culturally sensitive individuals. This is its chapter at MANIT Bhopal."
           aside={(
             <ArchFrame className="page-hero-arch">
-              <img src={amerFort} alt="Amer Fort, Jaipur" width="736" height="920" />
+              <img src={gwaliorFort} alt="Man Mandir Palace, Gwalior Fort" width="736" height="920" />
             </ArchFrame>
           )}
         />

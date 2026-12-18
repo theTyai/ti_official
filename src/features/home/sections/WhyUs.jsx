@@ -4,7 +4,7 @@
 import { motion } from 'framer-motion';
 import { Smartphone, Vote, Landmark, Cpu } from 'lucide-react';
 import { STATS, STAT, useCountUp, SectionHeader, Stagger, StaggerItem, Reveal, imageReveal } from '../../../shared';
-import chhatriSunset from '../../../assets/heritage/chhatri-sunset.webp';
+import orchhaSunset from '../../../assets/heritage/orchha-sunset.webp';
 
 const REASONS = [
   { num: '01', icon: Smartphone, title: 'A series India watches', text: `Social-media series BHARAT BUZZ, crossing ${STAT['instagram-views'].words} views on Instagram.` },
@@ -46,7 +46,7 @@ export default function WhyUs() {
               viewport={{ once: true, amount: 0.3 }}
               variants={imageReveal}
             >
-              <img src={chhatriSunset} alt="Sandstone chhatri at sunset" width="608" height="1080" loading="lazy" />
+              <img src={orchhaSunset} alt="The chhatris of Orchha on the Betwa at sunset" width="608" height="1080" loading="lazy" />
             </motion.figure>
             <p className="why-aside-note">Four reasons students across India choose Think India.</p>
           </div>

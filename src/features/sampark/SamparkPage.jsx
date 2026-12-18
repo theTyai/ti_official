@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MessageCircle, ClipboardList, Copy, Check, Send, MapPin } from 'lucide-react';
 import { PageHero, ArchFrame, Reveal, Stagger, StaggerItem, fadeUp, JOIN_FORM_URL, INSTAGRAM_URL, INSTAGRAM_HANDLE, CONTACT_EMAIL, JOIN_STEPS, JOIN_MAILTO, useCopy } from '../../shared';
-import archImg from '../../assets/heritage/arch-cenotaphs.webp';
+import archImg from '../../assets/heritage/sanchi-gateway.webp';
 
 const INTERESTS = ['Events & workshops', 'Bharat Buzz & media', 'Design & art', 'Tech & innovation', 'Outreach & social drives'];
 
@@ -90,7 +90,7 @@ export default function SamparkPage() {
           desc="Become part of a student movement that believes in India: her civilisational values, her technological prowess and her self-reliant future."
           aside={(
             <ArchFrame className="page-hero-arch">
-              <img src={archImg} alt="Sandstone cenotaphs seen through a scalloped arch" width="284" height="528" />
+              <img src={archImg} alt="Carved gateway of Stupa 3, Sanchi" width="284" height="528" />
             </ArchFrame>
           )}
         />

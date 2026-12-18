@@ -4,6 +4,7 @@ import { Stagger, StaggerItem } from './motion';
 import { Toran } from './Ornaments';
 import FlagWord from './FlagWord';
 import DeveloperCredit from './DeveloperCredit';
+import { InstagramIcon } from './BrandIcons';
 import { useApp } from '../context';
 import { INSTAGRAM_URL, INSTAGRAM_HANDLE, CONTACT_EMAIL } from '../data/site';
 
@@ -16,17 +17,6 @@ const EXPLORE = [
   { label: 'Leadership & Team', page: 'team', href: '#/team' },
   { label: 'Join / Sampark', page: 'sampark', href: '#/sampark' },
 ];
-
-// Simple camera glyph for the Instagram link (lucide has no brand icons).
-function CameraGlyph() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
 
 export default function Footer() {
   const { navigate: onNavigate } = useApp();
@@ -94,7 +84,7 @@ export default function Footer() {
           <StaggerItem className="footer-connect">
             <h2><span className="dev">जुड़ें</span>Connect</h2>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label={`Follow Think India MANIT on Instagram (${INSTAGRAM_HANDLE})`}>
-              <span className="ic"><CameraGlyph /></span>
+              <span className="ic"><InstagramIcon /></span>
               <span style={{ fontSize: '0.92rem', overflowWrap: 'anywhere' }}>{INSTAGRAM_HANDLE}</span>
             </a>
             {/* TODO: add X and LinkedIn when the chapter confirms the URLs */}

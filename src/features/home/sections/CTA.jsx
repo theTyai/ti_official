@@ -4,7 +4,7 @@
 import { motion } from 'framer-motion';
 import { Mail, ClipboardList, MessageCircle, ArrowRight } from 'lucide-react';
 import { Stagger, StaggerItem, fadeUp, wipeUp, JOIN_FORM_URL, INSTAGRAM_URL, JOIN_STEPS, JOIN_MAILTO, useApp } from '../../../shared';
-import archImg from '../../../assets/heritage/arch-cenotaphs.webp';
+import archImg from '../../../assets/heritage/sanchi-gateway.webp';
 
 export default function CTA() {
   const { navigate } = useApp();
@@ -19,7 +19,7 @@ export default function CTA() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            <img src={archImg} alt="Sandstone cenotaphs seen through a scalloped arch" width="284" height="528" loading="lazy" />
+            <img src={archImg} alt="Carved gateway of Stupa 3, Sanchi" width="284" height="528" loading="lazy" />
           </motion.figure>
 
           <div className="join-copy">

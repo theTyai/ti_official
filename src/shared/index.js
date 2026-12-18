@@ -15,6 +15,7 @@ export { default as Sheet } from './components/Sheet';
 export { default as HeritageMap } from './components/HeritageMap';
 export { default as FlagWord } from './components/FlagWord';
 export { default as ImageWithFallback } from './components/ImageWithFallback';
+export { InstagramIcon, LinkedInIcon } from './components/BrandIcons';
 export { Toran, Mandala, ArchFrame } from './components/Ornaments';
 
 // Animation building blocks (Reveal, Stagger, SectionHeader, variants …)

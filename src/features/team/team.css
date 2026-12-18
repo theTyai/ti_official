@@ -509,84 +509,112 @@
 /* =========================================================
    3. THINK INDIA STUDENT TEAM
    ========================================================= */
-.tp-group {
-  margin: 0 0 clamp(1.8rem, 4vw, 2.8rem);
-  padding: 0;
+/* Core team grid (CoreTeam.jsx) */
+.ct { margin-bottom: clamp(2rem, 4.5vw, 3.2rem); }
+.ct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.25rem);
 }
-.tp-group-img {
+.ct-grid--leads {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 760px;
+  margin: 0 auto clamp(1.4rem, 3vw, 2rem);
+}
+.ct-card {
   position: relative;
-  aspect-ratio: 21 / 9;
   overflow: hidden;
-  background: var(--tp-navy-ink);
+  border-radius: var(--radius-lg);
+  background: var(--tp-glass-bg);
+  border: 1px solid var(--tp-glass-border);
+  box-shadow: 0 10px 26px rgba(18, 28, 90, 0.07);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
-.tp-group-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s var(--ease);
+.ct-card::before { /* tricolour hairline */
+  content: '';
+  position: absolute; inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--tricolor);
+  z-index: 2;
 }
-.tp-group:hover .tp-group-img img { transform: scale(1.025); }
-.tp-group-cap {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  padding: 0.85rem 1.4rem;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--tp-navy);
-  background: rgba(255, 255, 255, 0.85);
+.ct-card:hover,
+.ct-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(18, 28, 90, 0.14);
 }
-.tp-group-cap svg { color: var(--terracotta); }
-
-/* Clean editorial slot when team-group.webp has not been added yet */
-.tp-group-placeholder {
+.ct-photo {
   position: relative;
-  min-height: clamp(260px, 34vw, 390px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background:
+    radial-gradient(85% 70% at 80% 10%, rgba(255, 153, 51, 0.28), transparent 60%),
+    radial-gradient(80% 70% at 10% 100%, rgba(19, 136, 8, 0.2), transparent 60%),
+    linear-gradient(150deg, var(--tp-navy-ink), var(--tp-navy-mid));
   display: grid;
   place-items: center;
-  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter);
-  text-align: center;
-  background:
-    radial-gradient(75% 95% at 15% 10%, rgba(255, 153, 51, 0.2), transparent 60%),
-    radial-gradient(75% 95% at 85% 90%, rgba(19, 136, 8, 0.2), transparent 60%),
-    linear-gradient(135deg, #111A4E 0%, #1B2A8C 100%);
+}
+.ct-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.6s var(--ease);
+}
+.ct-card:hover .ct-photo img { transform: scale(1.05); }
+.ct-initials {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  letter-spacing: 0.08em;
   color: var(--ivory);
+  opacity: 0.92;
 }
-.tp-group-mandala {
+.ct-card--lead .ct-photo { aspect-ratio: 1; }
+.ct-card--lead .ct-initials { font-size: clamp(2.4rem, 5.5vw, 3.4rem); }
+/* Social links: slide up over the photo on hover or keyboard focus */
+.ct-links {
   position: absolute;
-  width: 440px;
-  height: auto;
-  color: rgba(255, 255, 255, 0.07);
-  pointer-events: none;
-  animation: hm-spin 220s linear infinite;
+  inset: auto 0 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2.2rem 0.75rem 0.85rem;
+  background: linear-gradient(to top, rgba(15, 23, 70, 0.88), transparent);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
 }
-.tp-group-ph-inner {
-  position: relative;
-  z-index: 1;
+.ct-card:hover .ct-links,
+.ct-card:focus-within .ct-links { transform: none; opacity: 1; }
+.ct-link {
   display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  max-width: 58ch;
+  place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  color: var(--tp-navy);
+  background: rgba(255, 255, 255, 0.94);
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
-.tp-group-ph-inner h3 {
-  font-size: clamp(1.8rem, 4vw, 2.7rem);
+.ct-link:hover,
+.ct-link:focus-visible { background: var(--tp-saffron); color: #fff; transform: scale(1.08); }
+@media (hover: none) {
+  .ct-links { transform: none; opacity: 1; }
+}
+.ct-body { padding: 0.8rem 0.9rem 0.95rem; text-align: center; }
+.ct-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--tp-navy);
+  line-height: 1.25;
+}
+.ct-role {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--terracotta);
 }
-.tp-group-ph-inner p {
-  color: rgba(250, 247, 240, 0.85);
-  font-size: 0.98rem;
-  line-height: 1.65;
-}
-.tp-group-ph-inner code {
-  padding: 0.12rem 0.45rem;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFD18A;
-  font-size: 0.88rem;
-}
+.ct-card--lead .ct-name { font-size: 1.2rem; }
+.ct-card--lead .ct-role { font-size: 0.84rem; }
 
 .tp-student-grid {
   display: grid;
@@ -610,45 +638,6 @@
   color: var(--text-2);
   font-size: 1rem;
   line-height: 1.75;
-}
-.tp-student-coords {
-  width: 100%;
-  margin-top: 0.35rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(27, 42, 140, 0.14);
-}
-.tp-coords-label {
-  display: block;
-  margin-bottom: 0.65rem;
-  font-family: var(--font-display);
-  font-size: 0.74rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--terracotta);
-}
-.tp-coords-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-.tp-coord-chip {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius);
-  border: 1px solid rgba(27, 42, 140, 0.16);
-  background: rgba(255, 255, 255, 0.75);
-}
-.tp-coord-chip b {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  color: var(--tp-navy-ink);
-}
-.tp-coord-chip span {
-  font-size: 0.78rem;
-  color: var(--text-3);
 }
 .tp-student-cta {
   margin-top: 0.5rem;
@@ -716,11 +705,14 @@
   .tp-director-media { max-width: 260px; }
   .tp-deans,
   .tp-wings { grid-template-columns: 1fr; }
-  .tp-group-img { aspect-ratio: 16 / 10; }
+  .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-grid--leads { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+  .ct-card--lead .ct-name { font-size: 0.92rem; }
+  .ct-card--lead .ct-role { font-size: 0.66rem; letter-spacing: 0.04em; }
+  .ct-body { padding: 0.65rem 0.55rem 0.75rem; }
   .tp-student-cta .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tp-card-mandala,
-  .tp-faculty-mandala,
-  .tp-group-mandala { animation: none !important; }
+  .tp-faculty-mandala { animation: none !important; }
 }
